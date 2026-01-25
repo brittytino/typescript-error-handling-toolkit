@@ -1,13 +1,13 @@
-import { Knex } from 'knex';
+import knex, { Knex } from 'knex';
 
 export class RescueeDB {
   private connection: Knex;
 
   constructor(config: Knex.Config) {
-    this.connection = require('knex')(config);
+    this.connection = knex(config);
   }
 
-  table<T extends Record<string, any>>(tableName: string) {
+  table<T extends Record<string, unknown>>(tableName: string) {
     return this.connection<T>(tableName);
   }
 
