@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
   "name": "@brittytino/rescuee",
   "version": "1.0.2",
   "description": "A TypeScript library for universal database operations and type-safe error handling.",
@@ -27,6 +28,12 @@
       "require": "./dist/frameworks/next.js"
     }
   },
+=======
+  "name": "rescuee",
+  "version": "1.0.2",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+>>>>>>> 3e2b15ff6bfeed33713a3f2393adeab40b2d392e
   "files": [
     "dist"
   ],
@@ -48,10 +55,14 @@
     "build": "tsc",
     "test": "jest",
     "test:watch": "jest --watch",
+<<<<<<< HEAD
     "prepublishOnly": "npm run build",
     "lint": "eslint \"src/**/*.{ts,tsx}\"",
     "lint:fix": "eslint \"src/**/*.{ts,tsx}\" --fix",
     "format": "prettier --write \"src/**/*.{ts,tsx}\""
+=======
+    "prepublishOnly": "npm run build"
+>>>>>>> 3e2b15ff6bfeed33713a3f2393adeab40b2d392e
   },
   "dependencies": {
     "knex": "^2.5.1"
