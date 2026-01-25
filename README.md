@@ -1,159 +1,108 @@
 # Rescuee 🚨  
-**Type-Safe Error Handling & Universal Database Toolkit**
 
-[![npm version](https://img.shields.io/npm/v/rescuee)](https://www.npmjs.com/package/rescuee)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+**Universal Database Toolkit & Type-Safe Error Handling for Modern Web Apps.**
 
-> 🛠️ Your code’s emergency toolkit for errors, databases, and type-safe operations  
-> 💡 Works seamlessly with **React**, **Next.js**, **Vue**, and **Node.js**
+[![npm version](https://img.shields.io/npm/v/rescuee?style=flat-square)](https://www.npmjs.com/package/rescuee)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](https://opensource.org/licenses/MIT)
+[![CI](https://github.com/brittytino/rescuee/actions/workflows/ci.yml/badge.svg)](https://github.com/brittytino/rescuee/actions/workflows/ci.yml)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
 
+`rescuee` is a TypeScript-first library designed to simplify database operations and error management across different environments. Whether you're building a React frontend, a Next.js API, or a Node.js backend, Rescuee provides a unified API to handle the "rescue" operations your code needs.
 
-### 📦 Installation
+## ✨ Key Features
+
+- **🚑 Rescue Operations**: Powerful async error handling with built-in retry and timeout logic.
+- **🔗 Universal Database**: Single interface for PostgreSQL, MySQL, and SQLite (powered by Knex).
+- **🛡️ Runtime Validation**: Schema-based validation for your data inputs and outputs.
+- **⚛️ Framework Ready**: First-class support for **React hooks**, **Next.js middleware**, and **Vue composables**.
+- **📦 Zero-Configuration**: Works out of the box with standard defaults.
+
+## 📦 Installation
 
 ```bash
-npm install rescuee
+npm install @brittytino/rescuee
 ```
 
----
-
-## ✨ Features
-
-- **🚑 Rescue Operations**
-  - `RescueTask` for async error handling
-  - Retry and timeout mechanisms
-  - Type-safe error recovery
-
-- **🔗 Universal Database**
-  - Unified API for PostgreSQL, MySQL, and SQLite
-  - Built-in connection pooling and transactions
-
-- **🛡️ Runtime Validation**
-  - Zod-like schema validation
-  - Automatic input/output typing
-
-- **⚛️ Framework First-Class**
-  - React hooks for smooth integration
-  - Next.js API middleware with validation
-  - Vue composables for reactivity
+> [!NOTE]
+> Make sure to install your database driver (e.g., `pg`, `mysql2`, or `sqlite3`) separately based on your project needs.
 
 ---
 
 ## 🚀 Quick Start
 
-### 1. Error Handling
+### 1. Robust Error Handling
+
+Use `RescueTask` to wrap sensitive async operations.
 
 ```ts
 import { RescueTask } from 'rescuee';
 
 const fetchUser = new RescueTask(async () => {
   const response = await fetch('/api/user');
+  if (!response.ok) throw new Error('Failed to fetch');
   return response.json();
 });
 
 const user = await fetchUser
   .retry(3)
-  .rescue((error) => console.log('Safe error:', error));
+  .timeout(5000)
+  .rescue((error) => {
+    console.error('Recovered from error:', error);
+    return { name: 'Guest' }; // Fallback
+  });
 ```
 
-### 2. Database Connection
+### 2. Universal Database Queries
+
+Connect to your database without worrying about dialect-specific syntax.
 
 ```ts
 import { connect } from 'rescuee/db';
 
 const db = connect({
   client: 'pg',
-  connection: {
-    host: 'localhost',
-    user: 'postgres',
-  },
+  connection: process.env.DATABASE_URL,
 });
 
-const users = await db.table<{ id: number; name: string }>('users')
-  .where({ active: true })
-  .select('id', 'name');
+const users = await db.table('users')
+  .where({ status: 'active' })
+  .select('id', 'username');
 ```
 
-### 3. Schema Validation
+### 3. Next.js API Validation
+
+Secure your API routes with ease.
 
 ```ts
-import { createSchema } from 'rescuee';
+import { withValidation, createSchema } from 'rescuee/next';
 
-const userSchema = createSchema<{
-  name: string;
-  age: number;
-}>()
-  .string('name')
-  .number('age');
+const userSchema = createSchema().string('email').string('password');
 
-const result = userSchema.parse(input);
-
-if (!result.success) {
-  throw new Error(result.error.join(', '));
-}
-```
-
----
-
-## ⚛️ Framework Integrations
-
-### ✅ React
-
-```ts
-import { useRescue } from 'rescuee/react';
-
-function UserProfile() {
-  const [user, error] = useRescue(fetchUserTask);
-
-  if (error) return <ErrorFallback />;
-  return <div>{user.name}</div>;
-}
-```
-
-### ✅ Next.js API
-
-```ts
-import { withValidation } from 'rescuee/next';
-
-export default withValidation(userSchema)((req, res) => {
-  // req.body is now validated!
-  res.status(200).json({ validData: req.body });
+export default withValidation(userSchema)(async (req, res) => {
+  // Data is automatically validated and typed here
+  const { email } = req.body;
+  res.status(200).json({ success: true });
 });
 ```
-
----
-
-## 📚 Documentation
-
-Full API reference and developer guides available at:  
-🔗 **[tinobritty.tech/rescuee/docs](https://tinobritty.tech)**  
-> 
 
 ---
 
 ## 🤝 Contributing
 
-We welcome your contributions!
+We love contributions! Please see our [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on how to get started.
 
-1. **Fork** the repository  
-2. **Install** dependencies:  
-   ```bash
-   npm install
-   ```
-3. **Develop** with tests:  
-   ```bash
-   npm test -- --watch
-   ```
-4. **Submit** a pull request with a clear description
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for more guidelines.
+1. **Fork** the repo
+2. **Clone** your fork
+3. **Commit** changes
+4. **Push** and **Pull Request**
 
 ---
 
 ## 📜 License
 
-MIT © [BrittyTino](https://github.com/brittytino)
+Distributed under the MIT License. See `LICENSE` for more information.
 
 ---
 
-> 💡 **Pro Tip:** Use Rescuee with **TypeScript** for full-stack type safety — from database to UI! 🛡️
+Built with ❤️ by [BrittyTino](https://github.com/brittytino)
 
