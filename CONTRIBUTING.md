@@ -10,14 +10,14 @@ By participating in this project, you agree to abide by the terms of our Code of
 
 ### Reporting Bugs
 
-- **Check if the bug has already been reported** by searching on GitHub under [Issues](https://github.com/brittytino/rescuee/issues).
-- If you can't find an open issue addressing the problem, [open a new one](https://github.com/brittytino/rescuee/issues/new).
+- **Check if the bug has already been reported** by searching on GitHub under [Issues](https://github.com/brittytino/typescript-error-handling-toolkit/issues).
+- If you can't find an open issue addressing the problem, [open a new one](https://github.com/brittytino/typescript-error-handling-toolkit/issues/new).
 - Use the **Bug Report** template to provide detailed information.
 
 ### Suggesting Enhancements
 
-- **Check if the enhancement has already been suggested** by searching on GitHub under [Issues](https://github.com/brittytino/rescuee/issues).
-- If you have a new idea, [open a new issue](https://github.com/brittytino/rescuee/issues/new) and use the **Feature Request** template.
+- **Check if the enhancement has already been suggested** by searching on GitHub under [Issues](https://github.com/brittytino/typescript-error-handling-toolkit/issues).
+- If you have a new idea, [open a new issue](https://github.com/brittytino/typescript-error-handling-toolkit/issues/new) and use the **Feature Request** template.
 
 ### Pull Requests
 

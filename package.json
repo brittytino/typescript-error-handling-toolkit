@@ -1,5 +1,5 @@
 {
-  "name": "@brittytino/rescuee",
+  "name": "@brittytino/typescript-error-handling-toolkit",
   "version": "1.0.3",
   "description": "A TypeScript library for universal database operations and type-safe error handling.",
   "main": "./dist/index.js",
@@ -35,12 +35,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/brittytino/rescuee.git"
+    "url": "git+https://github.com/brittytino/typescript-error-handling-toolkit.git"
   },
   "bugs": {
-    "url": "https://github.com/brittytino/rescuee/issues"
+    "url": "https://github.com/brittytino/typescript-error-handling-toolkit/issues"
   },
-  "homepage": "https://github.com/brittytino/rescuee#readme",
+  "homepage": "https://github.com/brittytino/typescript-error-handling-toolkit#readme",
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
   },
