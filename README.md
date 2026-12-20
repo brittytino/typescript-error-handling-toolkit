@@ -4,7 +4,7 @@
 
 [![npm version](https://img.shields.io/npm/v/rescuee?style=flat-square)](https://www.npmjs.com/package/rescuee)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](https://opensource.org/licenses/MIT)
-[![CI](https://github.com/brittytino/rescuee/actions/workflows/ci.yml/badge.svg)](https://github.com/brittytino/rescuee/actions/workflows/ci.yml)
+[![CI](https://github.com/brittytino/typescript-error-handling-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/brittytino/typescript-error-handling-toolkit/actions/workflows/ci.yml)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
 
 `rescuee` is a TypeScript-first library designed to simplify database operations and error management across different environments. Whether you're building a React frontend, a Next.js API, or a Node.js backend, Rescuee provides a unified API to handle the "rescue" operations your code needs.
@@ -20,7 +20,7 @@
 ## 📦 Installation
 
 ```bash
-npm install @brittytino/rescuee
+npm install @brittytino/typescript-error-handling-toolkit
 ```
 
 > [!NOTE]
